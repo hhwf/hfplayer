@@ -1,0 +1,52 @@
+appId: com.hfplayer.desktop
+productName: Hfplayer
+artifactName: Hfplayer-${version}-setup.${ext}
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - node_modules/ffmpeg-static/**/*
+  - package.json
+asarUnpack:
+  - node_modules/ffmpeg-static/ffmpeg.exe
+  - node_modules/ffmpeg-static/ffmpeg
+# 双击视频文件用 Hfplayer 打开；ext 不带点，需与 main.ts 的 VIDEO_EXT 一致
+fileAssociations:
+  ext:
+    - mp4
+    - m4v
+    - webm
+    - ogv
+    - mov
+    - mkv
+    - avi
+    - ts
+    - m2ts
+    - flv
+    - wmv
+    - mpg
+    - mpeg
+    - 3gp
+  name: Hfplayer 视频
+  description: 使用 Hfplayer 播放
+  role: Viewer
+win:
+  target:
+    - target: nsis
+      arch: x64
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Hfplayer
+  language: '2052'
