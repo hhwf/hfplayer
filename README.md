@@ -108,14 +108,6 @@ export ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-b
 | 打包 | electron-builder 24（NSIS / dmg） |
 | 持久化 | `localStorage` + `userData/window-state.json` |
 
-## 路线图
-
-- [ ] Windows / macOS 实机安装与播放验收
-- [ ] macOS dmg 打包、签名与公证
-- [ ] 出包后实测「双击视频文件打开」
-- [ ] 字幕轨 / 音轨切换与外挂字幕（方向待定）
-- [ ] 接入测试与 CI
-
 ## 贡献
 
 欢迎提 issue 与 PR。改动时请保持两层约束：界面层只认 `PlaybackController` 接口，不直接读写 `<video>` 的播放属性；平台判断只允许出现在 `electron/platform/index.ts`，其余文件不写 `process.platform` 分支。
